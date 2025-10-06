@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas de Funcionalidad para Sitios Web Publicados</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #e74c3c;
+      --light-color: #ecf0f1;
+      --dark-color: #34495e;
+      --text-color: #333;
+      --light-text: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+      color: var(--light-text);
+      padding: 2rem 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--secondary-color);
+    }
+
+    h3 {
+      color: var(--dark-color);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .intro {
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--dark-color);
+    }
+
+    .section {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+    }
+
+    .highlight {
+      background-color: #e8f4fc;
+      border-left: 4px solid var(--secondary-color);
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tool-item {
+      background: var(--light-color);
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .tool-item:hover {
+      background: var(--secondary-color);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .testing-checklist {
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .checklist-item i {
+      color: var(--secondary-color);
+      margin-right: 0.5rem;
+      margin-top: 0.2rem;
+    }
+
+    .responsive-demo {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .device {
+      text-align: center;
+      width: 150px;
+    }
+
+    .device-screen {
+      height: 250px;
+      background: #333;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .desktop .device-screen {
+      height: 180px;
+      border-radius: 4px;
+    }
+
+    .mobile .device-screen {
+      height: 280px;
+      width: 140px;
+      margin: 0 auto 0.5rem;
+    }
+
+    .screen-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #3498db, #2ecc71);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    footer {
+      background: var(--primary-color);
+      color: var(--light-text);
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        width: 95%;
+      }
+
+      .tool-list {
+        grid-template-columns: 1fr;
+      }
+
+      .responsive-demo {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>Pruebas de Funcionalidad para Sitios Web Publicados</h1>
+    <p class="intro">Guía completa para verificar el correcto funcionamiento de aplicaciones web en diferentes entornos</p>
+  </div>
+</header>
+
+<div class="container">
+  <section class="section">
+    <h2>Introducción</h2>
+    <p>El desarrollo de esta evidencia busca profundizar en el desarrollo de pruebas de servicios desplegados por medio de plataformas de dominio y de hosting comúnmente usadas en internet. Este documento condensa una investigación sobre cómo se debería realizar las pruebas de funcionalidad de un sitio publicado en internet.</p>
+
+    <div class="highlight">
+      <p>Las pruebas de funcionalidad son esenciales para garantizar que una aplicación web funcione correctamente en todos los escenarios posibles y proporcione una experiencia de usuario óptima.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>¿Cómo verificar si un dominio está bien configurado?</h2>
+    <p>La correcta configuración de un dominio es fundamental para el funcionamiento de cualquier sitio web. A continuación, se presentan los pasos y herramientas para verificar la configuración de un dominio:</p>
+
+    <h3>Verificación de DNS</h3>
+    <ul>
+      <li><strong>Comprobación de resolución DNS:</strong> Utilizar comandos como <code>nslookup</code> o <code>dig</code> para verificar que el dominio se resuelve correctamente a la IP del servidor.</li>
+      <li><strong>Verificación de registros:</strong> Comprobar que todos los registros DNS necesarios (A, AAAA, CNAME, MX, TXT) estén configurados correctamente.</li>
+      <li><strong>Propagación DNS:</strong> Verificar que los cambios en la configuración DNS se hayan propagado a todos los servidores de nombres.</li>
+    </ul>
+
+    <h3>Herramientas de verificación</h3>
+    <div class="tool-list">
+      <div class="tool-item">DNS Checker</div>
+      <div class="tool-item">MX Toolbox</div>
+      <div class="tool-item">WhatsMyDNS</div>
+      <div class="tool-item">IntoDNS</div>
+    </div>
+
+    <h3>Verificación de SSL/TLS</h3>
+    <p>Es importante comprobar que el certificado SSL esté instalado correctamente y sea válido. Herramientas como SSL Labs SSL Test pueden proporcionar un análisis detallado.</p>
+
+    <div class="highlight">
+      <p><strong>Consejo:</strong> Realice verificaciones periódicas de la configuración del dominio, especialmente después de realizar cambios en la infraestructura o migrar a un nuevo proveedor de hosting.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>¿Una aplicación web se ve igual en todos los exploradores web?</h2>
+    <p>No, una aplicación web no necesariamente se ve igual en todos los navegadores. Las diferencias pueden deberse a:</p>
+
+    <ul>
+      <li><strong>Motores de renderizado diferentes:</strong> Cada navegador utiliza un motor de renderizado distinto (Blink para Chrome, Gecko para Firefox, WebKit para Safari).</li>
+      <li><strong>Interpretación de CSS:</strong> Algunas propiedades CSS pueden interpretarse de manera ligeramente diferente entre navegadores.</li>
+      <li><strong>Soporte de características:</strong> No todos los navegadores admiten las mismas características HTML5, CSS3 o JavaScript al mismo tiempo.</li>
+      <li><strong>Configuraciones del usuario:</strong> Extensiones, zoom, fuentes predeterminadas y otras configuraciones pueden alterar la apariencia.</li>
+    </ul>
+
+    <h3>Estrategias para garantizar compatibilidad</h3>
+    <ul>
+      <li>Utilizar reset CSS o normalize.css para estandarizar los estilos base.</li>
+      <li>Implementar polyfills para características no soportadas en navegadores antiguos.</li>
+      <li>Realizar pruebas en los navegadores más populares y versiones relevantes.</li>
+      <li>Utilizar herramientas de testing cross-browser como BrowserStack o LambdaTest.</li>
+      <li>Aplicar principios de diseño responsivo y graceful degradation.</li>
+    </ul>
+
+    <div class="highlight">
+      <p><strong>Nota:</strong> El objetivo no es una representación idéntica en todos los navegadores, sino una experiencia funcional y consistente.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>¿Cómo se ve una aplicación web en un explorador del celular?</h2>
+    <p>La visualización de una aplicación web en dispositivos móviles depende de varios factores, principalmente del diseño responsivo implementado.</p>
+
+    <div class="responsive-demo">
+      <div class="device desktop">
+        <div class="device-screen">
+          <div class="screen-content">Vista Escritorio</div>
+        </div>
+        <p>Escritorio</p>
+      </div>
+      <div class="device tablet">
+        <div class="device-screen">
+          <div class="screen-content">Vista Tablet</div>
+        </div>
+        <p>Tablet</p>
+      </div>
+      <div class="device mobile">
+        <div class="device-screen">
+          <div class="screen-content">Vista Móvil</div>
+        </div>
+        <p>Móvil</p>
+      </div>
+    </div>
+
+    <h3>Aspectos clave en dispositivos móviles</h3>
+    <ul>
+      <li><strong>Viewport:</strong> Es esencial configurar correctamente la metaetiqueta viewport para controlar el dimensionamiento en dispositivos móviles.</li>
+      <li><strong>Tamaño de pantalla:</strong> Los diseños deben adaptarse a diferentes tamaños y resoluciones.</li>
+      <li><strong>Interacción táctil:</strong> Los elementos interactivos deben ser lo suficientemente grandes para ser utilizados con los dedos.</li>
+      <li><strong>Rendimiento:</strong> Las aplicaciones web deben cargar rápidamente incluso en conexiones móviles más lentas.</li>
+      <li><strong>Orientación:</strong> La aplicación debe funcionar correctamente tanto en orientación vertical como horizontal.</li>
+    </ul>
+
+    <h3>Herramientas para testing móvil</h3>
+    <div class="tool-list">
+      <div class="tool-item">Chrome DevTools</div>
+      <div class="tool-item">BrowserStack</div>
+      <div class="tool-item">Responsive Design Checker</div>
+      <div class="tool-item">Pruebas en dispositivos reales</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>¿Qué elementos se deben probar en una aplicación web?</h2>
+    <p>Las pruebas de una aplicación web deben ser exhaustivas y cubrir múltiples aspectos para garantizar su correcto funcionamiento.</p>
+
+    <div class="testing-checklist">
+      <h3>Checklist de elementos a probar</h3>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Funcionalidad básica:</strong> Verificar que todas las funciones principales funcionen correctamente.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Navegación:</strong> Comprobar que todos los enlaces, menús y botones de navegación funcionen.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Formularios:</strong> Validar entradas, verificar envío y procesamiento de datos.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Compatibilidad:</strong> Probar en diferentes navegadores, dispositivos y sistemas operativos.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Rendimiento:</strong> Evaluar tiempos de carga y capacidad de respuesta.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Seguridad:</strong> Verificar autenticación, autorización y protección contra vulnerabilidades comunes.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Accesibilidad:</strong> Asegurar que el sitio sea usable por personas con discapacidades.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Contenido:</strong> Revisar que todo el contenido esté presente y sea correcto.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Responsive design:</strong> Verificar que la aplicación se adapte correctamente a diferentes tamaños de pantalla.
+        </div>
+      </div>
+
+      <div class="checklist-item">
+        <i>✓</i>
+        <div>
+          <strong>Usabilidad:</strong> Evaluar la facilidad de uso y la experiencia del usuario.
+        </div>
+      </div>
+    </div>
+
+    <h3>Tipos de pruebas recomendadas</h3>
+    <ul>
+      <li><strong>Pruebas unitarias:</strong> Verificar componentes individuales.</li>
+      <li><strong>Pruebas de integración:</strong> Comprobar la interacción entre componentes.</li>
+      <li><strong>Pruebas de sistema:</strong> Evaluar la aplicación completa.</li>
+      <li><strong>Pruebas de aceptación:</strong> Validar que cumple con los requisitos del usuario.</li>
+      <li><strong>Pruebas de regresión:</strong> Asegurar que nuevos cambios no rompan funcionalidades existentes.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Conclusión</h2>
+    <p>Las pruebas de funcionalidad para sitios web publicados son un proceso crítico que debe realizarse de manera sistemática y continua. Abarcan desde la verificación técnica de la configuración del dominio hasta la evaluación de la experiencia del usuario en diferentes dispositivos y navegadores.</p>
+
+    <p>Implementar un plan de pruebas exhaustivo que cubra todos los aspectos mencionados garantizará que la aplicación web funcione correctamente, proporcione una experiencia de usuario satisfactoria y mantenga altos estándares de calidad y seguridad.</p>
+
+    <div class="highlight">
+      <p><strong>Recomendación final:</strong> Establecer un proceso de testing continuo que se integre en el ciclo de desarrollo, utilizando tanto pruebas manuales como automatizadas para maximizar la eficiencia y cobertura.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <p>Documento informativo sobre pruebas de funcionalidad para sitios web publicados</p>
+    <p>Desarrollado como parte de una investigación sobre servicios desplegados en plataformas de dominio y hosting</p>
+  </div>
+</footer>
+</body>
+</html>
